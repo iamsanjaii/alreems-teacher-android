@@ -78,6 +78,7 @@ class _WebViewScreenState extends State<WebViewScreen>
             });
           },
           onPageStarted: (url) {
+            _bridgeService.injectIfTrusted(url);
             if (!mounted) return;
             setState(() {
               _hasError = false;

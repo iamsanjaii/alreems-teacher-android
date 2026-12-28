@@ -117,6 +117,12 @@ class WebViewBridgeService {
       }
     }
   };
+
+  try {
+    window.dispatchEvent(new Event('alreems:native-ready'));
+  } catch (err) {
+    // Ignore event dispatch issues
+  }
 })();
 ''';
 
