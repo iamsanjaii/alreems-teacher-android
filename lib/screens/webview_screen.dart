@@ -58,6 +58,11 @@ class _WebViewScreenState extends State<WebViewScreen>
     controller
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0xFFFFFFFF))
+      // Use a standard Android Chrome User-Agent (without "; wv)") so Google OAuth
+      // does not block in-app sign-in with 403 disallowed_useragent.
+      ..setUserAgent(
+        'Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      )
       ..addJavaScriptChannel(
         AppConfig.jsChannelName,
         onMessageReceived: (message) {
@@ -102,15 +107,8 @@ class _WebViewScreenState extends State<WebViewScreen>
             final uri = Uri.tryParse(request.url);
             if (uri == null) return NavigationDecision.prevent;
 
-            // Allow trusted Alreems HTTPS origins inside the WebView.
-            if (AppConfig.isTrustedOrigin(uri)) {
-              return NavigationDecision.navigate;
-            }
-
-            // Allow Google OAuth login pages inside WebView so teacher sign-in works seamlessly.
-            final host = uri.host.toLowerCase();
-            if (uri.scheme == 'https' &&
-                (host == 'accounts.google.com' || host.endsWith('.google.com'))) {
+            // Keep Alreems subdomains (including backend OAuth endpoints) and Google Sign-In inside WebView.
+            if (AppConfig.isAllowedInAppNavigation(uri)) {
               return NavigationDecision.navigate;
             }
 
