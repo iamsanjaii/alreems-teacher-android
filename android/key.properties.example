@@ -1,0 +1,5 @@
+# Copy this file to android/key.properties (NEVER commit key.properties or .jks files!)
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=alreems-teacher
+storeFile=/absolute/path/to/alreems-teacher-release.jks
