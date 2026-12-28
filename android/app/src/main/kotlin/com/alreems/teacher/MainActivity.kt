@@ -219,7 +219,6 @@ class MainActivity : FlutterActivity() {
                 videoCaptureParameters.apply {
                     framerate = 15
                     bitrate = 1500
-                    contentHint = ScreenCaptureParameters.VideoCaptureParameters.CONTENT_HINT_DETAILS
                 }
             }
 
@@ -235,7 +234,6 @@ class MainActivity : FlutterActivity() {
                 clientRoleType = Constants.CLIENT_ROLE_BROADCASTER
                 publishCameraTrack = false
                 publishMicrophoneTrack = false
-                publishScreenTrack = true
                 publishScreenCaptureVideo = true
                 publishScreenCaptureAudio = false
                 autoSubscribeAudio = false
