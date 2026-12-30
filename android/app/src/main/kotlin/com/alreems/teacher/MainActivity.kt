@@ -201,16 +201,21 @@ class MainActivity : FlutterActivity() {
             val config = RtcEngineConfig().apply {
                 mContext = applicationContext
                 mAppId = appId
-                mChannelProfile = Constants.CHANNEL_PROFILE_COMMUNICATION
+                mChannelProfile = Constants.CHANNEL_PROFILE_LIVE_BROADCASTING
                 mEventHandler = rtcEventHandler
             }
 
             val engine = RtcEngine.create(config)
             rtcEngine = engine
 
-            // Disable local audio in the native screen-share client so it never conflicts
-            // with the teacher's microphone running inside the WebView.
+            // Completely prevent the native screen-share engine from opening Android's
+            // hardware microphone (AudioRecord) or stealing AudioFocus from the WebView mic.
+            engine.setParameters("{\"che.audio.keep.audiosession\":false}")
+            engine.setExternalAudioSource(true, 48000, 1)
             engine.disableAudio()
+            engine.enableLocalAudio(false)
+            engine.muteLocalAudioStream(true)
+            engine.muteAllRemoteAudioStreams(true)
             engine.enableVideo()
 
             val captureParams = ScreenCaptureParameters().apply {
@@ -230,7 +235,7 @@ class MainActivity : FlutterActivity() {
             }
 
             val mediaOptions = ChannelMediaOptions().apply {
-                channelProfile = Constants.CHANNEL_PROFILE_COMMUNICATION
+                channelProfile = Constants.CHANNEL_PROFILE_LIVE_BROADCASTING
                 clientRoleType = Constants.CLIENT_ROLE_BROADCASTER
                 publishCameraTrack = false
                 publishMicrophoneTrack = false
